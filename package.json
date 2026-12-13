@@ -1,0 +1,14 @@
+{
+  "name": "subaksense-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n BACKEND,3D,DSS -c green,cyan,blue \"npm --prefix backend run start\" \"npm --prefix frontend-3d run dev\" \"npm --prefix frontend-dss run dev\"",
+    "dev:loopback": "SIMULATION_MODE=loopback concurrently -n BACKEND,3D,DSS -c green,cyan,blue \"SIMULATION_MODE=loopback npm --prefix backend run start\" \"npm --prefix frontend-3d run dev\" \"npm --prefix frontend-dss run dev\"",
+    "build": "npm --prefix backend run typecheck && npm --prefix frontend-3d run build && npm --prefix frontend-dss run build",
+    "test": "npm --prefix backend test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
